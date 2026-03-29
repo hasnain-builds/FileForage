@@ -82,7 +82,7 @@ def convert_file():
                         if text:
                             txt_file.write(text + "\n")
 
-        # 🔹 TXT → PDF  
+        # 🔹 TXT → PDF
         elif conversion_type == "txt_to_pdf":
             output_path += ".pdf"
             pdf = FPDF()
@@ -94,7 +94,7 @@ def convert_file():
                 for line in file:
                     pdf.multi_cell(0, 10, line.strip())
 
-            pdf.output(output_path) 
+            pdf.output(output_path)
 
         # 🔹 JPG → PNG
         elif conversion_type == "jpg_to_png":
@@ -118,4 +118,5 @@ def convert_file():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
